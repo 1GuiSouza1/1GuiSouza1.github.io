@@ -148,3 +148,7 @@ As seguintes bibliotecas são carregadas por CDN:
 ## Sobre o conteúdo dos projetos
 
 As descrições são baseadas nos READMEs e nos arquivos disponíveis nos repositórios. No Dri Ateliê, o README público contém apenas o título do projeto; por isso, a descrição foi construída a partir das dependências e da configuração do `pom.xml`, sem presumir funcionalidades de negócio que não foi possível confirmar. Quando o repositório não documenta a contribuição individual de Guilherme, o portfólio evita atribuir responsabilidades específicas.
+
+## Faixa de tecnologias
+
+A faixa avança automaticamente em loop contínuo, com velocidade constante e pausa somente ao passar o mouse. Não possui botões, arraste ou barra de rolagem. Os parâmetros de versão dos arquivos locais no HTML evitam o reaproveitamento de versões antigas em cache.

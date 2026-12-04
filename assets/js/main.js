@@ -25,6 +25,58 @@
     techTrack.innerHTML = `<div class="tech-group">${set}</div><div class="tech-group" aria-hidden="true">${set}</div>`;
   };
 
+  const setupTechMarquee = () => {
+    const strip = techTrack?.parentElement;
+    const group = techTrack?.firstElementChild;
+    if (!strip || !group) return;
+
+    const speed = 48; // pixels por segundo, independente da quantidade de tecnologias
+    let distance = 0;
+    let cycleWidth = 0;
+    let lastTime = null;
+    let paused = false;
+
+    const measure = () => {
+      cycleWidth = group.getBoundingClientRect().width;
+      if (!cycleWidth) return;
+      distance %= cycleWidth;
+      const needed = Math.max(2, Math.ceil(strip.clientWidth / cycleWidth) + 1);
+      while (techTrack.children.length < needed) {
+        const copy = group.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        techTrack.appendChild(copy);
+      }
+      while (techTrack.children.length > needed) techTrack.lastElementChild.remove();
+    };
+
+    strip.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') paused = true;
+    });
+    strip.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse') paused = false;
+    });
+    window.addEventListener('blur', () => { paused = false; lastTime = null; });
+    window.addEventListener('resize', measure);
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(measure);
+      observer.observe(group);
+      observer.observe(strip);
+    }
+    document.fonts?.ready.then(measure);
+    measure();
+
+    const frame = (now) => {
+      const elapsed = lastTime === null ? 0 : Math.min(now - lastTime, 100);
+      lastTime = now;
+      if (!paused && cycleWidth > 0) {
+        distance = (distance + speed * elapsed / 1000) % cycleWidth;
+        techTrack.style.transform = `translate3d(${-distance}px, 0, 0)`;
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  };
+
   const renderProjects = () => {
     projectsGrid.innerHTML = data.projects.map((project, index) => `
       <div class="col-md-6 col-xl-4 reveal" style="--reveal-delay:${(index % 3) * 90}ms">
@@ -84,6 +136,7 @@
   };
 
   renderTechs();
+  setupTechMarquee();
   renderProjects();
   document.getElementById('year').textContent = new Date().getFullYear();
   setupNavbar();
