@@ -24,15 +24,6 @@
     // Repetição intencional para criar o carrossel contínuo sem salto visual.
     techTrack.innerHTML = `<div class="tech-group">${set}</div><div class="tech-group" aria-hidden="true">${set}</div>`;
 
-    const toggle = document.getElementById('techToggle');
-    const strip = techTrack.closest('.tech-strip');
-    toggle?.addEventListener('click', () => {
-      const paused = strip.classList.toggle('is-paused');
-      toggle.setAttribute('aria-pressed', String(paused));
-      toggle.innerHTML = paused
-        ? '<i class="bi bi-play-fill" aria-hidden="true"></i> Retomar'
-        : '<i class="bi bi-pause-fill" aria-hidden="true"></i> Pausar';
-    });
   };
 
   const renderProjects = () => {

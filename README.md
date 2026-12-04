@@ -16,7 +16,7 @@ Portfólio pessoal responsivo desenvolvido com **HTML5, CSS3, JavaScript e Boots
 - Dados dos projetos centralizados em `assets/js/data.js`;
 - Página de detalhes reutilizável em `projeto.html`, identificada pelo parâmetro `id`;
 - Galerias opcionais por projeto, com carrossel do Bootstrap;
-- Faixa contínua de tecnologias com pausa e suporte a movimento reduzido;
+- Faixa contínua de tecnologias com suporte a movimento reduzido;
 - Verificação das mídias disponíveis: o carrossel mostra somente as imagens e os vídeos que já foram adicionados.
 
 ## Estrutura do projeto
@@ -66,7 +66,7 @@ Usar um servidor local é recomendado para testar os caminhos dos arquivos e as 
 
 ## Projetos
 
-A página inicial apresenta sete projetos. Cada card abre `projeto.html` com um identificador próprio:
+A página inicial apresenta sete projetos, incluindo o Smart Parking. Cada card abre `projeto.html` com um identificador próprio:
 
 | Projeto | URL de detalhes |
 |---|---|

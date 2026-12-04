@@ -46,7 +46,7 @@ window.PORTFOLIO_DATA = {
       ],
       highlights: ['Aplicações Web, Mobile e Desktop com Kotlin Multiplatform', 'Dashboard de ocupação e disponibilidade por bloco', 'Gerenciamento de blocos, vagas, dispositivos IoT e usuários', 'Arquitetura REST com autenticação e autorização JWT', 'Integração IoT proposta com ESP32, sensor ultrassônico e MQTT', 'Persistência de dados e registro de medições previstos em PostgreSQL'],
       contribution: [],
-      context: 'Projeto acadêmico desenvolvido em dupla. A documentação descreve a divisão de responsabilidades entre os integrantes, mas não identifica nominalmente a participação individual. A apresentação concentra-se na solução e em sua arquitetura.',
+      context: 'Projeto acadêmico desenvolvido em dupla no 6º semestre, com foco na integração entre aplicações multiplataforma, serviços de backend e dispositivos IoT.',
       techs: ['Kotlin', 'Kotlin Multiplatform', 'Spring Boot', 'PostgreSQL', 'Spring Security', 'JWT', 'API REST', 'C++', 'ESP32', 'MQTT', 'Sensor ultrassônico'],
       github: null
     },
