@@ -12,6 +12,7 @@ Portfólio pessoal responsivo desenvolvido com **HTML5, CSS3, JavaScript e Boots
 - HTML5, CSS3 e JavaScript;
 - Bootstrap 5 e Bootstrap Icons;
 - Devicon para ícones de tecnologias;
+- Faixa de tecnologias com animação automática contínua e pausa ao passar o mouse, sem controles manuais;
 - Layout responsivo e tema visual escuro com detalhes em roxo;
 - Dados dos projetos centralizados em `assets/js/data.js`;
 - Página de detalhes reutilizável em `projeto.html`, identificada pelo parâmetro `id`;

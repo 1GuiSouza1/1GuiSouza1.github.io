@@ -103,10 +103,12 @@ img { max-width: 100%; }
 .tech-showcase { position: relative; z-index: 4; }
 .tech-label { display: flex; align-items: center; gap: .65rem; margin-bottom: .85rem; color: #8f829b; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
 .tech-label span { width: 28px; height: 1px; background: var(--accent); }
-.tech-strip { overflow: hidden; padding-block: .15rem; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.tech-strip { width: 100%; min-width: 0; overflow: hidden; overflow: clip; padding-block: .15rem; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .tech-track { display: flex; width: max-content; gap: 0; animation: tech-scroll 56s linear infinite; will-change: transform; }
 .tech-group { display: flex; flex: 0 0 auto; gap: .68rem; padding-inline-end: .68rem; }
-.tech-strip:hover .tech-track { animation-play-state: paused; }
+@media (hover: hover) {
+  .tech-strip:hover .tech-track { animation-play-state: paused; }
+}
 .tech-item { flex: 0 0 auto; min-width: max-content; display: flex; align-items: center; gap: .55rem; padding: .68rem .9rem; border: 1px solid var(--border); border-radius: .85rem; background: rgba(255,255,255,.028); color: #d9cfe2; }
 .tech-item i { color: var(--accent-2); font-size: 1.25rem; }
 .tech-item span:last-child { font-size: .8rem; font-weight: 680; }
@@ -272,10 +274,9 @@ img { max-width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tech-strip { overflow-x: auto; mask-image: none; }
-  .tech-track { animation: none !important; transform: none; will-change: auto; }
-  .tech-group[aria-hidden="true"] { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms!important; animation-iteration-count: 1!important; transition-duration: .01ms!important; }
   .reveal { opacity: 1; transform: none; }
+  /* Mantém exclusivamente a faixa de tecnologias em movimento automático. */
+  .tech-track { animation-duration: 56s !important; animation-iteration-count: infinite !important; }
 }

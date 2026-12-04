@@ -23,7 +23,6 @@
 
     // Repetição intencional para criar o carrossel contínuo sem salto visual.
     techTrack.innerHTML = `<div class="tech-group">${set}</div><div class="tech-group" aria-hidden="true">${set}</div>`;
-
   };
 
   const renderProjects = () => {
