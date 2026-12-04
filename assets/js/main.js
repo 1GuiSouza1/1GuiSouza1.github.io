@@ -22,7 +22,17 @@
     }).join('');
 
     // Repetição intencional para criar o carrossel contínuo sem salto visual.
-    techTrack.innerHTML = set + set;
+    techTrack.innerHTML = `<div class="tech-group">${set}</div><div class="tech-group" aria-hidden="true">${set}</div>`;
+
+    const toggle = document.getElementById('techToggle');
+    const strip = techTrack.closest('.tech-strip');
+    toggle?.addEventListener('click', () => {
+      const paused = strip.classList.toggle('is-paused');
+      toggle.setAttribute('aria-pressed', String(paused));
+      toggle.innerHTML = paused
+        ? '<i class="bi bi-play-fill" aria-hidden="true"></i> Retomar'
+        : '<i class="bi bi-pause-fill" aria-hidden="true"></i> Pausar';
+    });
   };
 
   const renderProjects = () => {
@@ -42,7 +52,7 @@
             <div class="project-tech-preview">${project.techs.slice(0, 3).map((tech) => `<span>${escapeHtml(tech)}</span>`).join('')}</div>
             <div class="d-flex justify-content-between align-items-center gap-3 mt-auto pt-4">
               <a href="projeto.html?id=${encodeURIComponent(project.id)}" class="text-link">Conhecer projeto <i class="bi bi-arrow-right"></i></a>
-              <a href="${escapeHtml(project.github)}" target="_blank" rel="noreferrer" class="icon-link" aria-label="Abrir ${escapeHtml(project.title)} no GitHub"><i class="bi bi-github"></i></a>
+              ${project.github ? `<a href="${escapeHtml(project.github)}" target="_blank" rel="noreferrer" class="icon-link" aria-label="Abrir ${escapeHtml(project.title)} no GitHub"><i class="bi bi-github"></i></a>` : ''}
             </div>
           </div>
         </article>

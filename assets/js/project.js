@@ -8,17 +8,24 @@
   const project = data.projects.find((item) => item.id === id);
 
   /*
-   * O portfólio está publicado na raiz do domínio:
-   * https://1guisouza1.github.io/
-   *
-   * Os recursos são carregados a partir de /assets/.
+   * Caminhos relativos permitem publicar na raiz ou em uma subpasta.
    */
-  const basePath = '/';
+  const basePath = '';
 
   /*
    * Galerias por projeto.
    */
   const projectGalleries = {
+    'smart-parking': {
+      heading: 'Telas e demonstração do sistema',
+      items: [
+        { type: 'image', src: `${basePath}assets/img/projetos/smart-parking/smart-parking-web.webp`, alt: 'Dashboard Web do Smart Parking' },
+        { type: 'image', src: `${basePath}assets/img/projetos/smart-parking/smart-parking-mobile.webp`, alt: 'Dashboard Mobile do Smart Parking' },
+        { type: 'image', src: `${basePath}assets/img/projetos/smart-parking/smart-parking-desktop.webp`, alt: 'Tela de login Desktop do Smart Parking' },
+        { type: 'video', src: `${basePath}assets/video/projetos/smart-parking/smart-parking-demo.mp4`, alt: 'Demonstração em vídeo do Smart Parking' }
+      ]
+    },
+
     'up-barber-front': {
       heading: 'Telas do aplicativo',
       items: [
@@ -145,7 +152,9 @@
   };
 
   const setLink = (selector, href) => {
-    document.querySelector(selector).href = href;
+    const link = document.querySelector(selector);
+    if (href) link.href = href;
+    else link.classList.add('d-none');
   };
 
   document.title = `${project.title} | Guilherme Souza Alves`;
@@ -210,14 +219,10 @@
     contributionSection.innerHTML = `
       <h2 class="h4">
         <i class="bi bi-people me-2"></i>
-        Contexto do repositório
+        Contexto do projeto
       </h2>
       <p class="section-copy mb-0">
-        O repositório não detalha com clareza quais partes foram
-        desenvolvidas individualmente por Guilherme. Por isso, esta
-        página descreve o projeto e as tecnologias identificadas sem
-        atribuir responsabilidades específicas que não estejam
-        documentadas.
+        ${project.context || 'O repositório não detalha com clareza quais partes foram desenvolvidas individualmente por Guilherme. Por isso, esta página descreve o projeto e as tecnologias identificadas sem atribuir responsabilidades específicas que não estejam documentadas.'}
       </p>
     `;
   }
@@ -230,16 +235,10 @@
     `<i class="${project.icon}"></i>`;
 
   /*
-   * Converte os caminhos de mídia em URLs absolutas na raiz
-   * do domínio, evitando que projeto.html entre no caminho.
+   * Resolve os caminhos relativos à página atual.
    */
   const resolveMediaUrl = (src) => {
-    const path = String(src).replace(/^\/+/, '');
-
-    return new URL(
-      path,
-      `${window.location.origin}/`
-    ).href;
+    return new URL(src, document.baseURI).href;
   };
 
   /*
@@ -417,8 +416,6 @@
           class="carousel slide"
           data-bs-interval="false">
 
-          ${indicatorsMarkup}
-
           <div
             class="carousel-inner rounded-4 overflow-hidden"
             style="
@@ -429,11 +426,12 @@
           </div>
 
           ${controlsMarkup}
+          ${indicatorsMarkup}
         </div>
 
         <p class="project-note mt-3 mb-0">
           Use as setas ou os indicadores para navegar pelas mídias.
-          O vídeo só é reproduzido quando você clicar em reproduzir.
+          ${gallery.some((media) => media.type === 'video') ? 'O vídeo só é reproduzido quando você clicar em reproduzir.' : ''}
         </p>
       </section>
     `;
@@ -505,16 +503,17 @@
 
     if (!galleryConfig) return;
 
-    const galleryItems = [];
+    const imageExists = (src) => new Promise((resolve) => {
+      const image = new Image();
+      image.onload = () => resolve(true);
+      image.onerror = () => resolve(false);
+      image.src = resolveMediaUrl(src);
+    });
 
-    for (const item of galleryConfig.items) {
-      if (
-        item.type !== 'video' ||
-        await videoExists(item.src)
-      ) {
-        galleryItems.push(item);
-      }
-    }
+    const checks = await Promise.all(galleryConfig.items.map((item) =>
+      item.type === 'video' ? videoExists(item.src) : imageExists(item.src)
+    ));
+    const galleryItems = galleryConfig.items.filter((item, index) => checks[index]);
 
     if (galleryItems.length > 0) {
       renderGallery(galleryConfig, galleryItems);

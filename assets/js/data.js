@@ -2,6 +2,8 @@ window.PORTFOLIO_DATA = {
   technologies: [
     { name: 'PHP', icon: 'devicon-php-plain' },
     { name: 'Java', icon: 'devicon-java-plain' },
+    { name: 'Kotlin', icon: 'devicon-kotlin-plain' },
+    { name: 'C++', icon: 'devicon-cplusplus-plain' },
     { name: 'JavaScript', icon: 'devicon-javascript-plain' },
     { name: 'TypeScript', icon: 'devicon-typescript-plain' },
     { name: 'HTML5', icon: 'devicon-html5-plain' },
@@ -25,9 +27,29 @@ window.PORTFOLIO_DATA = {
     { name: 'PowerShell', icon: 'devicon-powershell-plain' },
     { name: 'Postman', icon: 'devicon-postman-plain' },
     { name: 'Git', icon: 'devicon-git-plain' },
-    { name: 'SVN', icon: 'devicon-subversion-plain' }
+    { name: 'SVN', icon: 'devicon-subversion-plain' },
+    { name: 'ESP32', icon: 'bi bi-cpu' },
+    { name: 'MQTT', icon: 'bi bi-broadcast' }
   ],
   projects: [
+    {
+      id: 'smart-parking',
+      title: 'Smart Parking — Sistema Inteligente de Estacionamento',
+      shortTitle: 'Smart Parking',
+      category: 'Multiplataforma / IoT',
+      icon: 'bi bi-car-front',
+      tone: 'indigo',
+      lead: 'Projeto Integrador do 6º semestre para gerenciamento e monitoramento de vagas de estacionamento, com aplicações Web, Mobile e Desktop e integração com dispositivos IoT.',
+      description: [
+        'Projeto Integrador do 6º semestre, desenvolvido em dupla, voltado ao gerenciamento de estacionamentos e à visualização da disponibilidade de vagas por bloco. A solução reúne aplicações Web, Mobile e Desktop em Kotlin Multiplatform, conectadas a uma API REST em Spring Boot com Kotlin.',
+        'A arquitetura proposta integra um ESP32 programado em C++ a um sensor ultrassônico para detectar a ocupação das vagas. As medições são transmitidas via MQTT ao backend, que prevê a atualização dos estados e a persistência das informações em PostgreSQL. O painel apresenta indicadores de ocupação, disponibilidade e estado dos sensores.'
+      ],
+      highlights: ['Aplicações Web, Mobile e Desktop com Kotlin Multiplatform', 'Dashboard de ocupação e disponibilidade por bloco', 'Gerenciamento de blocos, vagas, dispositivos IoT e usuários', 'Arquitetura REST com autenticação e autorização JWT', 'Integração IoT proposta com ESP32, sensor ultrassônico e MQTT', 'Persistência de dados e registro de medições previstos em PostgreSQL'],
+      contribution: [],
+      context: 'Projeto acadêmico desenvolvido em dupla. A documentação descreve a divisão de responsabilidades entre os integrantes, mas não identifica nominalmente a participação individual. A apresentação concentra-se na solução e em sua arquitetura.',
+      techs: ['Kotlin', 'Kotlin Multiplatform', 'Spring Boot', 'PostgreSQL', 'Spring Security', 'JWT', 'API REST', 'C++', 'ESP32', 'MQTT', 'Sensor ultrassônico'],
+      github: null
+    },
     {
       id: 'pilates',
       title: 'Estúdio de Pilates',

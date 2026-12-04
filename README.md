@@ -16,6 +16,7 @@ Portfólio pessoal responsivo desenvolvido com **HTML5, CSS3, JavaScript e Boots
 - Dados dos projetos centralizados em `assets/js/data.js`;
 - Página de detalhes reutilizável em `projeto.html`, identificada pelo parâmetro `id`;
 - Galerias opcionais por projeto, com carrossel do Bootstrap;
+- Faixa contínua de tecnologias com pausa e suporte a movimento reduzido;
 - Verificação das mídias disponíveis: o carrossel mostra somente as imagens e os vídeos que já foram adicionados.
 
 ## Estrutura do projeto
@@ -36,7 +37,10 @@ portfolio-guilherme/
 │   │       ├── dri-atelie/
 │   │       ├── reserva-labs/
 │   │       ├── catalogo-brinquedos/
-│   │       └── pilates/
+│   │       └── smart-parking/
+│   ├── video/
+│   │   └── projetos/
+│   │       └── smart-parking/
 │   └── js/
 │       ├── data.js
 │       ├── main.js
@@ -44,7 +48,7 @@ portfolio-guilherme/
 └── README.md
 ```
 
-As pastas das galerias podem receber imagens e vídeos aos poucos. Os arquivos de mídia não estão incluídos neste pacote; adicione os arquivos com os nomes indicados abaixo.
+As pastas das galerias podem receber imagens e vídeos aos poucos. As mídias disponíveis estão incluídas neste pacote.
 
 ## Como executar localmente
 
@@ -66,11 +70,11 @@ A página inicial apresenta sete projetos. Cada card abre `projeto.html` com um 
 
 | Projeto | URL de detalhes |
 |---|---|
+| Smart Parking | `projeto.html?id=smart-parking` |
 | Pilates | `projeto.html?id=pilates` |
 | Dri Ateliê | `projeto.html?id=dri-atelie` |
 | UP Barber — Front-end | `projeto.html?id=up-barber-front` |
 | UP Barber — Back-end | `projeto.html?id=up-barber-back` |
-| Formulário Lab | `projeto.html?id=formulario-lab` |
 | Catálogo de Brinquedos | `projeto.html?id=catalogo-brinquedos` |
 | Reserva Labs | `projeto.html?id=reserva-labs` |
 
@@ -78,7 +82,7 @@ Para alterar título, descrição, tecnologias, ícone, cor temática, participa
 
 ## Galerias de imagens e vídeo
 
-As galerias são configuradas em `assets/js/project.js` e usam o carrossel do Bootstrap. Cada projeto pode ter sua própria pasta e quantidade de mídias. O carrossel verifica quais arquivos existem e ignora os que ainda não foram adicionados. No Pilates, o vídeo aparece primeiro e as imagens PNG podem ser incluídas depois; a reprodução não começa automaticamente e é pausada ao trocar de slide.
+As galerias são configuradas em `assets/js/project.js` e usam o carrossel do Bootstrap. Cada projeto pode ter sua própria pasta e quantidade de mídias. O carrossel verifica quais arquivos existem e ignora os que ainda não foram adicionados. A reprodução de vídeos não começa automaticamente e é pausada ao trocar de slide.
 
 ### UP Barber — Front-end: 4 imagens
 
@@ -89,33 +93,39 @@ Pasta: `assets/img/projetos/up-barber/`
 - `up-barber-03.png`
 - `up-barber-04.png`
 
-### Dri Ateliê: até 8 imagens
+### Dri Ateliê: 5 imagens
 
 Pasta: `assets/img/projetos/dri-atelie/`
 
-- `dri-atelie-01.png` até `dri-atelie-08.png`
+- `dri-atelie-01.png` até `dri-atelie-05.png`
 
-### Reserva Labs: até 8 imagens
+### Reserva Labs: 4 imagens
 
 Pasta: `assets/img/projetos/reserva-labs/`
 
-- `reserva-labs-01.png` até `reserva-labs-08.png`
+- `reserva-labs-01.png` até `reserva-labs-04.png`
 
-### Catálogo de Brinquedos: até 8 imagens
+### Catálogo de Brinquedos: 4 imagens
 
 Pasta: `assets/img/projetos/catalogo-brinquedos/`
 
-- `catalogo-brinquedos-01.png` até `catalogo-brinquedos-08.png`
+- `catalogo-brinquedos-01.png` até `catalogo-brinquedos-04.png`
 
-### Pilates: 1 vídeo e até 8 imagens
+### Smart Parking: 3 imagens e 1 vídeo
 
-Vídeo de demonstração (MP4): `assets/video/projetos/pilates/pilates-demo.mp4`
+Pasta: `assets/img/projetos/smart-parking/`
 
-Imagens PNG (quando você quiser adicioná-las): pasta `assets/img/projetos/pilates/`, com os nomes `pilates-01.png` até `pilates-08.png`.
+- `smart-parking-web.webp`
+- `smart-parking-mobile.webp`
+- `smart-parking-desktop.webp`
+
+Vídeo: `assets/video/projetos/smart-parking/smart-parking-demo.mp4`.
+
+O projeto aparece no início da lista. Como não foi informado o URL do repositório do Smart Parking, seus links de GitHub permanecem ocultos até que o campo `github` seja preenchido em `data.js`. A galeria de Pilates não está configurada nesta versão de origem do portfólio.
 
 Para melhor compatibilidade, prefira vídeo MP4 codificado em H.264, com resolução e tamanho otimizados para a web. O player usa controles nativos, não reproduz automaticamente e carrega apenas os metadados antes de iniciar a reprodução.
 
-Use os nomes indicados e o formato PNG para que os caminhos funcionem sem alterações. Se utilizar JPG ou WebP, ajuste a extensão em `assets/js/project.js` para corresponder ao formato real dos arquivos; não basta renomear a extensão sem converter a imagem.
+Use os nomes e formatos indicados para que os caminhos funcionem sem alterações. Se utilizar JPG ou WebP, ajuste a extensão em `assets/js/project.js` para corresponder ao formato real dos arquivos; não basta renomear a extensão sem converter a imagem.
 
 Para adicionar outra galeria futuramente, inclua uma configuração em `projectGalleries` no `project.js`, usando como chave o mesmo `id` cadastrado em `assets/js/data.js`. A página `projeto.html` continua sendo reutilizada.
 
